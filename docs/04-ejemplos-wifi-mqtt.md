@@ -17,3 +17,9 @@ Los sketches de esta lista viven en `modest-iot-nano-framework-main/examples`. A
 - [ClimateDataUploader](../modest-iot-nano-framework-main/examples/ClimateDataUploader/ClimateDataUploader.ino): WiFi y `HttpGatewayClient` (GET y POST), sin broker MQTT.
 
 La carpeta [practice-mqtt](../practice-mqtt) es la práctica de ReefKeeper con el camino de `Modest-IoT`: el JSON del serial también se encola y lo publica `MqttGatewayClient`.
+
+## Fecha y hora
+
+Ningún sketch de la lista MQTT lee un reloj. El único ejemplo del framework que fija la hora es [WeatherStation](../modest-iot-nano-framework-main/examples/WeatherStation/WeatherStation.ino): llama a `TimeSynchronizationDriver::initialize` con zona horaria y un servidor NTP, y guarda ese instante en la memoria RTC del ESP32 para sobrevivir al deep sleep. No usa el chip DS1307, y `TimeSynchronizationDriver` no está en la copia de `Modest-IoT` que compila la práctica.
+
+El caso pide el DS1307 (dirección I2C `0x68`, el mismo bus que la LCD) y `createdAt` como fecha y hora. Esa lectura, con `Wire` y sin librería extra, está en [practice-rtc](../practice-rtc).
